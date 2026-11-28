@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="workbench-token" content="__WORKBENCH_TOKEN__">
+  <title>Fashion Video · AI 视频工作台</title>
+  <link rel="icon" href="/favicon.ico">
+  <link rel="stylesheet" href="/app.css">
+  <script src="/app.js" defer></script>
+</head>
+<body>
+  <aside class="sidebar">
+    <div class="brand"><span class="brand-mark" aria-hidden="true">▶</span><div><strong>Fashion Video</strong><small>AI 视频工作台</small></div></div>
+    <nav aria-label="主菜单">
+      <button class="nav active" type="button" data-view="create"><span aria-hidden="true">◈</span> 创作工作台</button>
+      <button class="nav" type="button" data-view="jobs"><span aria-hidden="true">▤</span> 任务记录</button>
+      <button class="nav" type="button" data-view="sample"><span aria-hidden="true">▷</span> 成片示例</button>
+    </nav>
+    <div class="sidebar-bottom">
+      <div class="runtime"><span class="dot" id="runtime-dot"></span><span id="runtime-label">正在连接</span></div>
+      <div class="mono">CODEX · FASHION-VIDEO</div>
+    </div>
+  </aside>
+  <main>
+    <header class="topbar">
+      <span>工作空间 <b>/</b> <strong id="crumb">视频创作</strong></span>
+      <span class="top-pill"><i></i> 本地工作台</span>
+    </header>
+    <div class="workspace">
+      <section id="home">
+        <header class="heading"><h1>AI 视频工作台</h1><p>从商品图片到原创带货视频，逐步完成脚本、分镜与成片。</p></header>
+        <ol class="steps" aria-label="创作流程">
+          <li><span>1</span> 素材与商品信息</li>
+          <li><span>2</span> 脚本审核</li>
+          <li><span>3</span> 分镜与提示词</li>
+          <li><span>4</span> 生成与验片</li>
+        </ol>
+        <div class="desktop-grid">
+          <section id="editor" class="card editor" aria-label="创作面板">
+            <form id="create-form">
+              <div class="card-header"><span class="section-icon" aria-hidden="true">＋</span><div><h2>开始创作</h2><p>选择创作方式，添加商品素材。</p></div></div>
+              <div class="modes" role="group" aria-label="创作方式">
+                <button class="mode selected" type="button" data-mode="original"><strong>商品图创作</strong><span>根据商品写原创脚本</span></button>
+                <button class="mode" type="button" data-mode="reference"><strong>参考视频创作</strong><span>拆解镜头后结合商品改编</span></button>
+              </div>
+              <div class="field">
+                <div class="field-head"><label for="products">商品图片 <span class="required">*</span></label><button type="button" class="text-button" id="use-sample">使用示例商品</button></div>
+                <label class="upload" for="products" id="product-zone">
+                  <span class="upload-icon" aria-hidden="true">↑</span><strong id="upload-label">点击或拖放商品图片</strong><small>JPG、PNG、WEBP · 最多 4 张</small>
+                </label>
+                <input type="file" id="products" class="visually-hidden" accept="image/jpeg,image/png,image/webp" multiple>
+                <div id="product-preview" class="thumbs" hidden></div>
+              </div>
+              <div class="field" id="reference-block" hidden>
+                <label for="reference">参考视频或关键帧 <span class="required">*</span></label>
+                <input type="file" id="reference" accept="video/mp4,image/jpeg,image/png,image/webp" multiple>
+                <small>一个 60 秒以内的 MP4，或最多 6 张有顺序的关键帧。</small>
+              </div>
+              <div class="field">
+                <label for="brief">商品信息与卖点</label>
+                <textarea id="brief" rows="3" maxlength="4000" placeholder="例如：雾粉连衣裙，想突出方领、花边和层叠裙摆。"></textarea>
+              </div>
+              <div class="fields-two">
+                <label>发布平台<select id="platform"><option>小红书</option><option>抖音</option><option>视频号</option></select></label>
+                <label>脚本时长<select id="duration"><option value="10">10 秒</option><option value="11">11 秒</option><option value="12">12 秒</option><option value="13">13 秒</option><option value="14">14 秒</option><option value="15">15 秒</option></select></label>
+              </div>
+              <div class="form-foot"><span>这一步只生成待审脚本</span><button class="primary" type="submit">生成脚本 <b aria-hidden="true">↗</b></button></div>
+            </form>
+            <section id="task-panel" hidden aria-live="polite"></section>
+          </section>
+          <aside id="preview" class="card preview-card">
+            <div class="card-header"><span class="section-icon alternate" aria-hidden="true">▷</span><div><h2>真实成片示例</h2><p>雾粉复古层叠连衣裙</p></div></div>
+            <div class="poster" id="sample-poster">
+              <img src="/sample/product.jpg" alt="雾粉色方领层叠连衣裙商品图">
+              <span class="poster-tag">商品参考图</span>
+              <button type="button" class="play" data-play aria-label="播放历史真实成片">▶</button>
+            </div>
+            <div id="sample-stats" class="sample-stats"></div>
+          </aside>
+        </div>
+      </section>
+      <section id="jobs-view" hidden>
+        <header class="heading"><h1>任务记录</h1><p>打开本机保存的创作项目，继续审核或查看生成结果。</p></header>
+        <div id="jobs-list" class="card jobs-list"></div>
+      </section>
+      <section id="sample-view" hidden>
+        <header class="heading"><h1>成片示例</h1><p>项目知识库中原有的火山方舟实际生成成片。</p></header>
+        <div class="card standalone-video"><video id="sample-video" controls playsinline preload="metadata" poster="/sample/product.jpg"></video><div id="sample-detail" class="sample-stats"></div></div>
+      </section>
+      <p id="notice" class="notice" role="status" hidden></p>
+    </div>
+  </main>
+  <dialog id="pay-dialog">
+    <div class="dialog-content">
+      <h2>确认本次付费生成</h2>
+      <p id="pay-message"></p>
+      <a id="price-link" target="_blank" rel="noreferrer">查看火山方舟官方价格 ↗</a>
+      <div class="dialog-foot"><button type="button" id="cancel-pay">返回</button><button type="button" id="submit-pay" class="primary">确认并提交一次</button></div>
+    </div>
+  </dialog>
+</body>
+</html>

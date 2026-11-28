@@ -1,0 +1,10 @@
+{
+  "skill_path": "C:/path/to/fashion-video/SKILL.md",
+  "argv": [
+    "C:/path/to/codex.exe",
+    "exec",
+    "-m",
+    "YOUR_AVAILABLE_CODEX_MODEL"
+  ],
+  "process_env": {}
+}
